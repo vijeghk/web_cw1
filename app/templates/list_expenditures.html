@@ -1,0 +1,31 @@
+<!-- templates/list_expenditures.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Expenditures</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>£{{ "%.2f"|format(item.amount) }}</td>
+                <td>{{ item.timestamp.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <a href="{{ url_for('edit_expenditure', id=item.id) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ item.name }}">Edit</a>
+                    <a href="{{ url_for('delete_expenditure', id=item.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')" aria-label="Delete {{ item.name }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
